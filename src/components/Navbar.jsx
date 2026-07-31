@@ -1,19 +1,35 @@
-import Logo from '../components/Logo';
+import { NavLink } from 'react-router-dom';
+import Logo from './Logo';
 
-export default function HomePage() {
-    return (
-        <div className="min-h-screen bg-black text-white">
-        <section className="flex flex-col items-center gap-6 px-4 pb-16 pt-24 text-center sm:pt-32">
-        <Logo variant="animated" />
-        <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-[0.3em] sm:text-5xl">INNOVERSE</h1>
-        <p className="text-sm tracking-[0.4em] text-[#D902EE] sm:text-base">
-        DREAM. DESIGN. DEVELOP.
-        </p>
-        </div>
-        </section>
+const links = [
+  { name: 'Home', to: '/' },
+  { name: 'Events', to: '/events' },
+  { name: 'Register', to: '/register' },
+];
 
-        {/* AnnouncementsFeed and WinnersGrid continue below as already built */}
+export default function Navbar() {
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-[#D902EE]/20">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
+        <Logo variant="static" className="h-10 w-10" />
+        <div className="flex items-center gap-2 sm:gap-6">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              className={({ isActive }) =>
+                `text-sm font-medium tracking-[0.3em] transition-colors ${
+                  isActive
+                    ? 'text-[#D902EE]'
+                    : 'text-gray-400 hover:text-white'
+                }`
+              }
+            >
+              {l.name}
+            </NavLink>
+          ))}
         </div>
-    );
+      </div>
+    </nav>
+  );
 }
