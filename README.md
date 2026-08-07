@@ -9,6 +9,12 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Firebase](https://img.shields.io/badge/Firebase-039BE5?style=for-the-badge&logo=Firebase&logoColor=white)](https://firebase.google.com/)
 
+
+![JavaScript Animation](images/animation.gif)
+
+
+
+
 *A modern, cyberpunk-inspired web application built to manage university tech club announcements, student event submissions, and dynamic round promotions seamlessly.*
 
 </div>
